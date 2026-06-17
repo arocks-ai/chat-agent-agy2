@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Migration AI Agent</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for Saved Sessions -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i data-lucide="archive" class="header-icon"></i>
+                <h2>Saved Blueprints</h2>
+            </div>
+            <div class="saved-list" id="savedList">
+                <div class="no-saved">No configurations saved yet.</div>
+            </div>
+            <div class="sidebar-footer">
+                <span class="version-tag">AI Agent v1.0.0</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Left Panel: Chat Interface -->
+            <section class="chat-panel">
+                <header class="panel-header">
+                    <div class="agent-info">
+                        <div class="agent-avatar">
+                            <i data-lucide="bot"></i>
+                            <span class="status-indicator"></span>
+                        </div>
+                        <div>
+                            <h1>Cloud Migration Agent</h1>
+                            <p>Powered by Vertex AI & Gemini</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-icon btn-reset" id="resetBtn" title="Reset Conversation">
+                        <i data-lucide="refresh-cw"></i>
+                    </button>
+                </header>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Dynamic Messages go here -->
+                </div>
+
+                <!-- Suggestion Chips Container -->
+                <div class="suggestion-container" id="suggestionContainer">
+                    <!-- Dynamic Suggestion chips go here -->
+                </div>
+
+                <div class="chat-input-container">
+                    <form id="chatForm" class="chat-form">
+                        <input type="text" id="userInput" placeholder="Type your answer here..." autocomplete="off" />
+                        <button type="submit" class="btn btn-primary" id="sendBtn">
+                            <span>Send</span>
+                            <i data-lucide="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Panel: Live Blueprint Dashboard -->
+            <section class="dashboard-panel">
+                <header class="panel-header">
+                    <div class="dashboard-title">
+                        <i data-lucide="activity" class="dashboard-icon"></i>
+                        <h2>Migration Blueprint Preview</h2>
+                    </div>
+                    <div class="progress-container">
+                        <span class="progress-text" id="progressText">0% Complete</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Step Cards -->
+                    <div class="blueprint-card" id="card-platform" data-key="platform">
+                        <div class="card-header">
+                            <span class="step-num">Step 1</span>
+                            <i data-lucide="cloud" class="card-icon"></i>
+                        </div>
+                        <h3>Target Platform</h3>
+                        <p class="card-val" id="val-platform">Pending...</p>
+                    </div>
+
+                    <div class="blueprint-card" id="card-needs_managed_db" data-key="needs_managed_db">
+                        <div class="card-header">
+                            <span class="step-num">Step 2</span>
+                            <i data-lucide="database" class="card-icon"></i>
+                        </div>
+                        <h3>Managed Database</h3>
+                        <p class="card-val" id="val-needs_managed_db">Pending...</p>
+                    </div>
+
+                    <div class="blueprint-card" id="card-db_type" data-key="db_type">
+                        <div class="card-header">
+                            <span class="step-num">Step 3</span>
+                            <i data-lucide="server" class="card-icon"></i>
+                        </div>
+                        <h3>DB Service Type</h3>
+                        <p class="card-val" id="val-db_type">Pending...</p>
+                    </div>
+
+                    <div class="blueprint-card" id="card-needs_kubernetes" data-key="needs_kubernetes">
+                        <div class="card-header">
+                            <span class="step-num">Step 4</span>
+                            <i data-lucide="container" class="card-icon"></i>
+                        </div>
+                        <h3>Kubernetes Compute</h3>
+                        <p class="card-val" id="val-needs_kubernetes">Pending...</p>
+                    </div>
+
+                    <div class="blueprint-card" id="card-k8s_setup" data-key="k8s_setup">
+                        <div class="card-header">
+                            <span class="step-num">Step 5</span>
+                            <i data-lucide="network" class="card-icon"></i>
+                        </div>
+                        <h3>Kubernetes Setup</h3>
+                        <p class="card-val" id="val-k8s_setup">Pending...</p>
+                    </div>
+
+                    <div class="blueprint-card" id="card-migration_timeline" data-key="migration_timeline">
+                        <div class="card-header">
+                            <span class="step-num">Step 6</span>
+                            <i data-lucide="clock" class="card-icon"></i>
+                        </div>
+                        <h3>Migration Timeline</h3>
+                        <p class="card-val" id="val-migration_timeline">Pending...</p>
+                    </div>
+                </div>
+
+                <div class="json-preview-container">
+                    <div class="json-header">
+                        <span>Live JSON State</span>
+                        <div class="json-actions">
+                            <button class="btn btn-secondary btn-sm" id="copyJsonBtn">
+                                <i data-lucide="copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                    <pre><code id="jsonCode">{}</code></pre>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn btn-secondary" id="previewBtn">
+                        <i data-lucide="eye"></i> Force Preview
+                    </button>
+                    <button class="btn btn-accent" id="saveBtn">
+                        <i data-lucide="save"></i> Save Configuration
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
